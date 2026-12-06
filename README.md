@@ -91,10 +91,20 @@ into Vercel, use:
 - **Install Command:** `npm install`
 
 `frontend/vercel.json` adds the SPA rewrite, so refreshing a React Router page
-such as `/settings` serves `index.html` instead of a 404.
+such as `/settings` serves `index.html` instead of a 404. It also proxies `/api`
+requests to the backend defined in the `render.yaml` Blueprint at
+`https://cyberxecure-api-mithra015.onrender.com`.
 
-The backend is **not** deployed by Vercel. Host it separately, then set these
-Vercel environment variables and redeploy:
+The backend is **not** deployed by Vercel. Deploy it to Render with the included
+Blueprint:
+
+1. Push this repository to GitHub.
+2. In the Render Dashboard, choose **New → Blueprint** and select the repository.
+3. Keep the default service name `cyberxecure-api-mithra015` so the Vercel proxy
+   target matches, then apply the Blueprint.
+
+If the backend is hosted elsewhere, update the `/api` rewrite destination in
+`frontend/vercel.json`, or set these Vercel environment variables and redeploy:
 
 - `VITE_API_BASE_URL` — backend origin, e.g. `https://your-backend.example.com`
 - `VITE_WS_URL` — optional; defaults to `VITE_API_BASE_URL` over `ws(s)`

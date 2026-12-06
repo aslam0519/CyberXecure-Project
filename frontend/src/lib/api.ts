@@ -38,6 +38,7 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '
 const WS_BASE_URL =
   (import.meta.env.VITE_WS_URL ?? '').replace(/\/+$/, '') ||
   API_BASE_URL.replace(/^http/, 'ws')
+const HOSTED_API_HOST = 'cyberxecure-api-mithra015.onrender.com'
 
 export class ApiError extends Error {
   status: number
@@ -439,6 +440,9 @@ export async function downloadReport(
 
 export const websocketUrl = (): string => {
   if (WS_BASE_URL) return `${WS_BASE_URL}/ws/monitoring`
+  if (window.location.hostname.endsWith('.vercel.app')) {
+    return `wss://${HOSTED_API_HOST}/ws/monitoring`
+  }
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
   return `${protocol}//${window.location.host}/ws/monitoring`
 }
